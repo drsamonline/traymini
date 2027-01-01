@@ -1,0 +1,24 @@
+# Project State (`traymini`)
+
+- **Status**: Complete and verified
+- **Version**: `1.0.0`
+- **Binaries**:
+  - `target\release\traymini.exe` (287,232 bytes)
+  - `target\release\traymini-gui.exe` (278,528 bytes)
+- **Modules**:
+  - `src/lib.rs` — exports `core`, `platform`, `state`
+  - `src/core.rs` — window model, target matching, auto-rule matching, CRC32/SHA-256 digests
+  - `src/platform.rs` — Win32 enumeration, window actions, autostart
+  - `src/state.rs` — atomic `state.json` persistence, hidden windows, auto-rules, `tray_button` flag
+  - `src/main.rs` — CLI including `tray-button <on|off|status>`, `--check`, `--selftest`, `--json`
+  - `src/gui.rs` — dark-slate GUI, tray icon/menu (includes `Title-Bar Button: ON/OFF` toggle), hotkeys, auto-rule timer, title-bar overlay button (`TrayMiniOverlayClass`) with 150 ms positioning timer on the foreground window; overlay skipped in test mode
+- **Verification Summary**:
+  - Unit tests: 11 passed (0 failed)
+  - Clippy (`--all-targets --release -- -D warnings`): 0 warnings
+  - Release build: 0 warnings
+  - `--version` = `traymini 1.0.0`; `--check` OK; `--selftest` PASSED
+  - `tray-button status/off/on` persisted correctly in an isolated temp APPDATA; invalid mode exits 2
+  - `TRAYMINI_TEST_MODE=1 GUI_TEST_MODE=1 traymini-gui.exe`: exited 0, temp and real APPDATA folders absent
+  - Clean-room scan: 0 hits
+- **Review & Enhancement Pass**: The overlay's `DwmGetWindowAttribute` function pointer is now resolved once with `OnceLock` (no `LoadLibraryW` call on every 150 ms timer tick). Added `rule-apply [--dry-run]`, tested with an isolated APPDATA state: `rule-add notepad.exe`, then `rule-apply --dry-run --json` returned `Dry run: 0 window(s) match auto-rules` without hiding or saving; selftest still PASSED.
+- **Limits**: GUI was visually tested on an isolated temp APPDATA using a temporary Notepad window: Refresh listed 7 windows, Apply Rules with 0 rules said `hid 0 window(s)`, Hide to Tray hid Notepad (`1 IN TRAY`, `Hid 1 window(s) to tray`, state saved), Restore restored it (`Restored 1 window(s)`, hidden_windows empty). The title-bar overlay button, tray icon menu, hotkeys, opacity/topmost/auto-start and rule add/apply changes were not exercised interactively.
