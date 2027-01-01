@@ -1,5 +1,11 @@
 # traymini
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="traymini: Window manager: hide to tray, always-on-top, opacity, auto-rules and hotkeys" width="100%">
+</p>
+<!-- visual:end -->
+
 `traymini` is a standalone 64-bit Windows utility for managing top-level windows from both the command line (`traymini.exe`) and a native Win32 GUI (`traymini-gui.exe`).
 
 ## Features
