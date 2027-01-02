@@ -170,12 +170,11 @@ impl AppState {
 }
 
 pub fn is_test_mode() -> bool {
-    std::env::var("TRAYMINI_TEST_MODE").ok().as_deref() == Some("1")
-        || std::env::var("GUI_TEST_MODE").ok().as_deref() == Some("1")
+    winstate::is_test_mode("TRAYMINI")
 }
 
 pub fn state_file_path() -> Option<PathBuf> {
-    std::env::var_os("APPDATA").map(|dir| PathBuf::from(dir).join("traymini").join("state.json"))
+    winstate::state_path("traymini")
 }
 
 pub fn load_state() -> AppState {
