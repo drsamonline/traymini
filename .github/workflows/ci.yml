@@ -16,3 +16,9 @@ jobs:
         run: cargo check --workspace --all-targets
       - name: Test
         run: cargo test --workspace
+
+      - name: gate-kit claims
+        shell: bash
+        run: |
+          curl -sL https://raw.githubusercontent.com/drsamonline/gate-kit/main/gate-kit.js -o gate-kit.js
+          node gate-kit.js claims
