@@ -1,4 +1,4 @@
 {
   "$comment": "gate-kit settings. claims needs a runner that prints one 'N passed' line; cargo test prints one per binary and one for the doc tests.",
-  "runner": "CLAIMS_CMD=\"cargo test\" node tools/claims_runner.cjs"
+  "runner": "node tools/claims_runner.cjs"
 }

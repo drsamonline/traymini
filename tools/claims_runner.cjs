@@ -1,6 +1,6 @@
 // gate-kit claims runner: run cargo test and print one "N passed" line.
 const { execSync } = require("node:child_process");
-const cmd = process.env.CLAIMS_CMD || "cargo test";
+const cmd = "cargo test";
 let out;
 try {
   out = execSync(cmd, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
